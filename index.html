@@ -1,18 +1,9 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10090c"><title>ROOM 404 — Архив тишины</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-</head><body>
-<main id="app" class="app">
-  <section id="titleScreen" class="title-screen">
-    <div class="title-bg"></div><div class="title-content"><p class="eyebrow">ПСИХОЛОГИЧЕСКИЙ ХОРРОР · ВИЗУАЛЬНАЯ НОВЕЛЛА</p><h1>ROOM <span>404</span></h1><p class="subtitle">АРХИВ ТИШИНЫ</p><p class="intro">Некоторые записи не должны были сохраниться.</p><button id="startBtn" class="primary">НАЧАТЬ ИСТОРИЮ</button><button id="continueBtn" class="ghost">ПРОДОЛЖИТЬ</button><div class="title-foot">CHAPTER 01 · THE UNLISTED ROOM</div></div>
-  </section>
-  <section id="gameScreen" class="game-screen hidden">
-    <div id="scene" class="scene"><div class="scene-shade"></div><div class="scene-top"><span id="chapterLabel">ГЛАВА 01 · АРХИВ ТИШИНЫ</span><span id="sceneNo">01 / 08</span></div><div id="characterWrap" class="character-wrap"><img id="character" src="assets/protagonist.png" alt="Главная героиня"></div><div id="sceneCaption" class="scene-caption"></div></div>
-    <div class="hud"><div class="hud-left"><button id="journalBtn" title="Досье">ДОСЬЕ <b id="clueCount">0</b></button><button id="historyBtn">ИСТОРИЯ</button></div><div class="hud-right"><button id="saveBtn">СОХРАНИТЬ</button><button id="menuBtn">МЕНЮ</button></div></div>
-    <section id="dialogue" class="dialogue"><div class="speaker-row"><span id="speaker">СИСТЕМА</span><span class="typing-dot">●</span></div><p id="lineText"></p><div id="choices" class="choices"></div><button id="nextBtn" class="next">ДАЛЕЕ <span>›</span></button></section>
-  </section>
-</main>
-<div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><h2 id="modalTitle">ДОСЬЕ</h2><div id="modalBody"></div></div></div>
-<script src="game.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10090c"><title>ROOM 404 — Архив тишины</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<section id="titleScreen" class="title-screen"><div class="title-bg"></div><div class="title-content"><p class="eyebrow">ПСИХОЛОГИЧЕСКИЙ ХОРРОР · ИНТЕРАКТИВНАЯ ВИЗУАЛЬНАЯ НОВЕЛЛА</p><h1>ROOM <span>404</span></h1><p class="subtitle">АРХИВ ТИШИНЫ</p><p class="intro">Некоторые записи не должны были сохраниться.</p><button id="startBtn" class="primary">НАЧАТЬ ИСТОРИЮ</button><button id="continueBtn" class="ghost">ПРОДОЛЖИТЬ</button><div class="title-foot">CHAPTER 01 · THE UNLISTED ROOM</div></div></section>
+<section id="gameScreen" class="game-screen hidden"><div id="scene" class="scene"><div class="scene-shade"></div><div class="scene-top"><span>ГЛАВА 01 · АРХИВ ТИШИНЫ</span><span id="sceneNo">КОМНАТА 404</span></div><div id="characterWrap" class="character-wrap"><img src="assets/protagonist.png" alt="Главная героиня"></div><div id="hotspots" class="hotspots"><button class="hotspot photo-hot" data-object="photo"><span>ФОТОГРАФИЯ</span></button><button class="hotspot journal-hot" data-object="journal"><span>ЖУРНАЛ</span></button><button class="hotspot recorder-hot" data-object="recorder"><span>ДИКТОФОН</span></button><button class="hotspot door-hot" data-object="door"><span>ДВЕРЬ</span></button></div><div id="sceneCaption" class="scene-caption">Осмотри комнату. Некоторые предметы скрывают больше, чем кажется.</div></div>
+<div class="hud"><div><button id="journalBtn">ДОСЬЕ <b id="clueCount">0</b></button><button id="historyBtn">ИСТОРИЯ</button></div><div><button id="saveBtn">СОХРАНИТЬ</button><button id="menuBtn">МЕНЮ</button></div></div>
+<section id="dialogue" class="dialogue"><div class="speaker-row"><span id="speaker">СИСТЕМА</span><span class="typing-dot">●</span></div><p id="lineText">04:04. Ты приходишь в себя за письменным столом. В комнате тихо. Слишком тихо.</p><div id="choices" class="choices"></div><button id="nextBtn" class="next">ДАЛЕЕ <span>›</span></button></section></section></main>
+<div id="inspect" class="inspect hidden"><button id="backBtn" class="back">← НАЗАД В КОМНАТУ</button><div id="inspectVisual" class="inspect-visual"><div id="inspectArt" class="inspect-art"></div></div><div class="inspect-panel"><div id="inspectLabel" class="inspect-label">ОБЪЕКТ 01</div><h2 id="inspectTitle">Фотография</h2><p id="inspectText"></p><div id="inspectActions" class="inspect-actions"></div></div></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><h2 id="modalTitle">ДОСЬЕ</h2><div id="modalBody"></div></div></div><script src="game.js"></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));</script></body></html>
