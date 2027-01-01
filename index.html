@@ -1,87 +1,34 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#09070b">
-<title>ROOM 404 — Глава 1: Комната 404</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10090d"><meta name="description" content="ROOM 404 — психологический хоррор-детектив от первого лица">
+  <title>ROOM 404 — Архив тишины</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="game">
-  <canvas id="scene" aria-label="Игровая сцена ROOM 404"></canvas>
-  <div id="vignette"></div>
-  <header id="hud">
-    <div class="brand">ROOM <b>404</b><small>ГЛАВА I · ПРОБУЖДЕНИЕ</small></div>
-    <div class="hud-right">
-      <div id="objective">Осмотрись. Найди выход.</div>
-      <button id="journalBtn" class="hud-btn">ДНЕВНИК <span id="clueCount">0/3</span></button>
-      <button id="pauseBtn" class="hud-btn">Ⅱ</button>
-    </div>
-  </header>
-  <div id="hint" class="hint"></div>
-  <div id="toast" class="toast"></div>
-  <div id="interaction" class="interaction hidden">
-    <div class="interaction-title" id="interactionTitle"></div>
-    <div class="interaction-body" id="interactionBody"></div>
-    <div class="interaction-actions" id="interactionActions"></div>
-    <div class="interaction-foot">Нажми E или коснись кнопки</div>
-  </div>
-  <div id="journal" class="panel hidden">
-    <button class="close" data-close="journal">×</button>
-    <div class="eyebrow">ЛИЧНЫЕ ЗАПИСИ · AKIRA</div><h2>Дневник расследования</h2>
-    <p class="muted">То, что я нашла… и то, что не могу объяснить.</p>
-    <div id="clueList"></div>
-    <div class="note">Подсказка: не все ответы лежат рядом с вопросом. Сопоставляй детали.</div>
-  </div>
-  <div id="puzzle" class="panel hidden">
-    <button class="close" data-close="puzzle">×</button>
-    <div class="eyebrow">ЗАМОК · КОДОВАЯ КОМБИНАЦИЯ</div><h2>Старая шкатулка</h2>
-    <p>На крышке выгравировано: «Время помнит то, что забывает человек».</p>
-    <div class="code-row"><input id="codeInput" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Четырёхзначный код"></div>
-    <button id="submitCode" class="primary">Проверить код</button>
-    <p id="puzzleFeedback" class="feedback"></p>
-    <p class="muted small">Подсказки находятся в комнате. Осмотри часы, фотографию и записку.</p>
-  </div>
-  <div id="firstPerson" class="panel first-person hidden">
-    <button class="close" data-close="firstPerson">×</button>
-    <div class="eyebrow">ОСМОТР · ШКАФ</div>
-    <h2>Внутри шкафа</h2>
-    <div class="wardrobe-view">
-      <div class="hanging">衣<br>衣<br>衣</div>
-      <div class="shelf"><div class="box-object"></div><div class="paper-object" id="paperObject">?</div></div>
-      <div class="dark-gap"></div>
-    </div>
-    <p id="wardrobeText">Пахнет пылью и чем-то сладковатым. На нижней полке лежит сложенная бумага.</p>
-    <button id="takeNote" class="primary">Взять записку</button>
-    <button id="leaveWardrobe" class="secondary">Отойти</button>
-  </div>
-  <div id="startScreen" class="screen">
-    <div class="title-mark">ROOM <span>404</span></div>
-    <div class="subtitle">THE FORGOTTEN TRUTH</div>
-    <div class="start-card">
-      <div class="eyebrow">ГЛАВА I</div><h1>Комната 404</h1>
-      <p>Ты проснулась в комнате, которую не помнишь. Дождь стучит в окно. На телефоне — одно непрочитанное сообщение.</p>
-      <button id="startBtn" class="primary big">НАЧАТЬ</button>
-      <p class="small muted">Лучше играть в наушниках. Используй WASD / стрелки или сенсорный джойстик.</p>
-    </div>
-  </div>
-  <div id="endingScreen" class="screen hidden">
-    <div class="title-mark">ROOM <span>404</span></div>
-    <div class="eyebrow">КОНЕЦ ГЛАВЫ I</div><h1>Она была здесь.</h1>
-    <p id="endingText">За дверью раздался тихий стук. Три раза.</p>
-    <button id="restartBtn" class="primary">Переиграть главу</button>
-  </div>
-  <div id="mobileControls">
-    <div class="dpad">
-      <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
-    </div>
-    <div class="mobile-actions"><button id="mobileInteract">E</button><button id="mobileRun">БЕГ</button></div>
-  </div>
-  <div id="pauseScreen" class="screen hidden">
-    <div class="start-card"><div class="eyebrow">ПАУЗА</div><h1>Тишина…</h1><button id="resumeBtn" class="primary">Продолжить</button><button id="restartPause" class="secondary">Начать заново</button></div>
-  </div>
-</div>
-<script src="game.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+  <main id="game" class="game-shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">404</span><span><b>ROOM 404</b><small>АРХИВ ТИШИНЫ · ДЕЛО № 09</small></span></div><div class="top-actions"><span id="chapter-label">ГЛАВА 01 / НЕЗАРЕГИСТРИРОВАННЫЙ ГОСТЬ</span><button id="journal-btn" class="icon-btn" aria-label="Открыть журнал">☷</button><button id="pause-btn" class="icon-btn" aria-label="Пауза">Ⅱ</button></div></header>
+    <section id="scene" class="scene" aria-label="Исследуемая комната">
+      <div class="scene-art" id="scene-art"></div><div class="vignette"></div><div class="grain"></div><div class="scanline"></div>
+      <div class="scene-caption" id="scene-caption">ОТЕЛЬ «ЭОН» · ЭТАЖ 4 · 04:04</div>
+      <div class="hotspots" id="hotspots">
+        <button class="hotspot hs-window" data-target="window" aria-label="Осмотреть окно"></button>
+        <button class="hotspot hs-clock" data-target="clock" aria-label="Осмотреть часы"></button>
+        <button class="hotspot hs-desk" data-target="desk" aria-label="Осмотреть стол"></button>
+        <button class="hotspot hs-photo" data-target="photo" aria-label="Осмотреть фотографию"></button>
+        <button class="hotspot hs-cabinet" data-target="cabinet" aria-label="Осмотреть картотеку"></button>
+        <button class="hotspot hs-door" data-target="door" aria-label="Осмотреть дверь"></button>
+        <button class="hotspot hs-box" data-target="box" aria-label="Осмотреть коробку"></button>
+      </div>
+      <div class="crosshair" aria-hidden="true">+</div>
+      <div class="look-hint" id="look-hint">Наведите курсор на предмет</div>
+      <div class="bottom-hud"><div class="objective"><small>ТЕКУЩАЯ ЦЕЛЬ</small><b id="objective">Найти источник сигнала.</b></div><div class="inventory" id="inventory"><small>НАЙДЕНО</small><span id="inventory-count">0 / 6</span></div></div>
+    </section>
+    <footer class="footer"><span><kbd>МЫШЬ</kbd> осмотр <kbd>ESC</kbd> закрыть</span><span id="save-state">АВТОСОХРАНЕНИЕ ВКЛЮЧЕНО</span><button id="sound-btn" class="sound-btn">ЗВУК: ВЫКЛ.</button></footer>
+  </main>
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="panel-title"><section class="panel"><button id="close-panel" class="close" aria-label="Закрыть">×</button><div class="eyebrow" id="panel-eyebrow">ОСМОТР</div><h1 id="panel-title">Предмет</h1><div id="panel-body" class="panel-body"></div><div id="panel-actions" class="panel-actions"></div></section></div>
+  <div id="journal" class="overlay hidden" role="dialog" aria-modal="true"><section class="panel journal-panel"><button id="close-journal" class="close">×</button><div class="eyebrow">ЛИЧНОЕ ДЕЛО · Н. ВЕЙЛ</div><h1>Полевой журнал</h1><nav class="tabs"><button class="tab active" data-tab="notes">Записи</button><button class="tab" data-tab="evidence">Улики</button><button class="tab" data-tab="theory">Версии</button></nav><div id="journal-content" class="journal-content"></div></section></div>
+  <div id="start-screen" class="start-screen"><div class="start-card"><div class="start-logo">ROOM <em>404</em></div><div class="start-kicker">ПСИХОЛОГИЧЕСКИЙ ХОРРОР · ДЕТЕКТИВ</div><h1>Архив тишины</h1><p>В 04:04 в пустом отеле снова зазвонил телефон. На записи — голос, который знает, что ты найдёшь в комнате.</p><button id="start-btn" class="primary">ВОЙТИ В КОМНАТУ <span>↗</span></button><button id="continue-btn" class="secondary hidden">ПРОДОЛЖИТЬ</button><small>Рекомендуется играть в наушниках. Прогресс сохраняется автоматически.</small></div></div>
+  <div id="pause-screen" class="overlay hidden"><section class="panel pause-panel"><div class="eyebrow">ПЕРЕРЫВ</div><h1>Пауза</h1><p>Комната никуда не исчезнет.</p><button id="resume-btn" class="primary">ПРОДОЛЖИТЬ</button><button id="restart-btn" class="secondary">СБРОСИТЬ ГЛАВУ</button></section></div>
+  <script src="game.js"></script>
 </body></html>

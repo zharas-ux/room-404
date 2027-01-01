@@ -1,9 +1,1 @@
-{
-  "name": "ROOM 404 — Chapter 1",
-  "short_name": "ROOM 404",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#09070b",
-  "theme_color": "#09070b",
-  "orientation": "landscape"
-}
+{"name":"ROOM 404 — Архив тишины","short_name":"ROOM 404","start_url":"./","display":"standalone","background_color":"#0b080b","theme_color":"#10090d","icons":[]}
