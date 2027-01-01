@@ -1,24 +1,87 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#10070c"><meta name="description" content="ROOM 404 — 2D anime psychological horror">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>ROOM 404</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#09070b">
+<title>ROOM 404 — Глава 1: Комната 404</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="game-shell">
-  <canvas id="game" aria-label="ROOM 404 game"></canvas>
-  <div id="hud">
-    <div class="topline"><div class="logo">ROOM <b>404</b></div><div id="chapter">ГЛАВА 1 · ПРОБУЖДЕНИЕ</div><button id="pause" aria-label="Пауза">Ⅱ</button></div>
-    <div class="meters"><div class="meter-label">ВЫНОСЛИВОСТЬ</div><div class="meter"><i id="stamina-fill"></i></div><div id="objective">Найди выход из комнаты</div></div>
-    <div id="prompt"></div>
+<div id="game">
+  <canvas id="scene" aria-label="Игровая сцена ROOM 404"></canvas>
+  <div id="vignette"></div>
+  <header id="hud">
+    <div class="brand">ROOM <b>404</b><small>ГЛАВА I · ПРОБУЖДЕНИЕ</small></div>
+    <div class="hud-right">
+      <div id="objective">Осмотрись. Найди выход.</div>
+      <button id="journalBtn" class="hud-btn">ДНЕВНИК <span id="clueCount">0/3</span></button>
+      <button id="pauseBtn" class="hud-btn">Ⅱ</button>
+    </div>
+  </header>
+  <div id="hint" class="hint"></div>
+  <div id="toast" class="toast"></div>
+  <div id="interaction" class="interaction hidden">
+    <div class="interaction-title" id="interactionTitle"></div>
+    <div class="interaction-body" id="interactionBody"></div>
+    <div class="interaction-actions" id="interactionActions"></div>
+    <div class="interaction-foot">Нажми E или коснись кнопки</div>
   </div>
-  <div id="touch-ui">
-    <div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
-    <div class="actions"><button id="run">БЕГ</button><button id="hide">СПРЯТАТЬСЯ</button><button id="interact">E</button></div>
+  <div id="journal" class="panel hidden">
+    <button class="close" data-close="journal">×</button>
+    <div class="eyebrow">ЛИЧНЫЕ ЗАПИСИ · AKIRA</div><h2>Дневник расследования</h2>
+    <p class="muted">То, что я нашла… и то, что не могу объяснить.</p>
+    <div id="clueList"></div>
+    <div class="note">Подсказка: не все ответы лежат рядом с вопросом. Сопоставляй детали.</div>
   </div>
-  <div id="overlay" class="visible"><div class="panel"><div class="eyebrow">ПСИХОЛОГИЧЕСКИЙ ХОРРОР</div><h1>ROOM <span>404</span></h1><p id="overlay-text">Ты проснулась в комнате, которой не должно существовать.</p><button id="start">НАЧАТЬ</button><small>WASD / стрелки · Shift — бег · E — взаимодействие · H — укрытие</small></div></div>
-  <div id="toast" aria-live="polite"></div>
+  <div id="puzzle" class="panel hidden">
+    <button class="close" data-close="puzzle">×</button>
+    <div class="eyebrow">ЗАМОК · КОДОВАЯ КОМБИНАЦИЯ</div><h2>Старая шкатулка</h2>
+    <p>На крышке выгравировано: «Время помнит то, что забывает человек».</p>
+    <div class="code-row"><input id="codeInput" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Четырёхзначный код"></div>
+    <button id="submitCode" class="primary">Проверить код</button>
+    <p id="puzzleFeedback" class="feedback"></p>
+    <p class="muted small">Подсказки находятся в комнате. Осмотри часы, фотографию и записку.</p>
+  </div>
+  <div id="firstPerson" class="panel first-person hidden">
+    <button class="close" data-close="firstPerson">×</button>
+    <div class="eyebrow">ОСМОТР · ШКАФ</div>
+    <h2>Внутри шкафа</h2>
+    <div class="wardrobe-view">
+      <div class="hanging">衣<br>衣<br>衣</div>
+      <div class="shelf"><div class="box-object"></div><div class="paper-object" id="paperObject">?</div></div>
+      <div class="dark-gap"></div>
+    </div>
+    <p id="wardrobeText">Пахнет пылью и чем-то сладковатым. На нижней полке лежит сложенная бумага.</p>
+    <button id="takeNote" class="primary">Взять записку</button>
+    <button id="leaveWardrobe" class="secondary">Отойти</button>
+  </div>
+  <div id="startScreen" class="screen">
+    <div class="title-mark">ROOM <span>404</span></div>
+    <div class="subtitle">THE FORGOTTEN TRUTH</div>
+    <div class="start-card">
+      <div class="eyebrow">ГЛАВА I</div><h1>Комната 404</h1>
+      <p>Ты проснулась в комнате, которую не помнишь. Дождь стучит в окно. На телефоне — одно непрочитанное сообщение.</p>
+      <button id="startBtn" class="primary big">НАЧАТЬ</button>
+      <p class="small muted">Лучше играть в наушниках. Используй WASD / стрелки или сенсорный джойстик.</p>
+    </div>
+  </div>
+  <div id="endingScreen" class="screen hidden">
+    <div class="title-mark">ROOM <span>404</span></div>
+    <div class="eyebrow">КОНЕЦ ГЛАВЫ I</div><h1>Она была здесь.</h1>
+    <p id="endingText">За дверью раздался тихий стук. Три раза.</p>
+    <button id="restartBtn" class="primary">Переиграть главу</button>
+  </div>
+  <div id="mobileControls">
+    <div class="dpad">
+      <button data-dir="up">▲</button><div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+    </div>
+    <div class="mobile-actions"><button id="mobileInteract">E</button><button id="mobileRun">БЕГ</button></div>
+  </div>
+  <div id="pauseScreen" class="screen hidden">
+    <div class="start-card"><div class="eyebrow">ПАУЗА</div><h1>Тишина…</h1><button id="resumeBtn" class="primary">Продолжить</button><button id="restartPause" class="secondary">Начать заново</button></div>
+  </div>
 </div>
-<script src="game.js"></script>
+<script src="game.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
